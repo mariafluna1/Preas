@@ -92,5 +92,5 @@ Ao executar o programa principal, o usuário tem acesso a um menu interativo:
 4. Consultar fã pelo nome  
 0. Sair do sistema  
 
-As prioridades podem ser digitadas conforme a convenção definida (por exemplo, 10 para VIP, 5 para pista premium, 1 para ingresso comum), mas o sistema funciona com qualquer número inteiro.
+As prioridades podem ser digitadas conforme a convenção definida (por exemplo, 10 para VIP, 5 para pista premium, 1 para ingresso comum), mas o sistema funciona com qualquer número inteiro..
 
