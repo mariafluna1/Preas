@@ -1,38 +1,37 @@
-#ifndef FILA_PRIORIDADE_KATY_H
+#ifndef FILA_PRIORIDADE_KATY_H   
 #define FILA_PRIORIDADE_KATY_H
 
-// Nó da fila de prioridade (representa um fã)
+
 typedef struct NoFila {
-    char nome[60];
-    int prioridade;
-    struct NoFila* prox;
+    char nome[60];          // Nome do fã
+    int prioridade;         // Prioridade do fã
+    struct NoFila* prox;    // Próximo nó da fila
 } NoFila;
 
-// Estrutura de uma fila genérica
+// Estrutura prioridade
 typedef struct {
-    NoFila* inicio;
-    int tamanho;
+    NoFila* inicio;         // Início da fila
+    int tamanho;            // Quantidade na fila
 } FilaPrioridade;
 
-// Cria e inicializa uma fila vazia
+// Cria uma fila vazia
 FilaPrioridade* criar_fila();
 
-// Insere um novo fã na fila (mantendo a ordem de prioridade)
+// Insere fã 
 void inserir(FilaPrioridade* f, const char nome[], int prioridade);
 
-// Remove o fã mais prioritário
+// Remove fã mais prioritário
 NoFila* remover(FilaPrioridade* f);
 
-// Mostra todos os fãs na fila
+// Imprime todos na fila
 void imprimir(FilaPrioridade* f, const char* titulo);
 
-// Consulta um fã pelo nome
+// Procura fã pelo nome
 void consultar(FilaPrioridade* f, const char* nome);
 
-// Libera toda a memória da fila
+
 void destruir_fila(FilaPrioridade* f);
 
-// Retorna tamanho atual da fila
 int tamanho_fila(FilaPrioridade* f);
 
 #endif
