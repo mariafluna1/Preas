@@ -1,96 +1,146 @@
 # Fila de Prioridade – Show da Katy Perry
 
-O cenário escolhido foi a entrada de fãs em um **show da Katy Perry**: cada fã recebe uma prioridade, e quem tem prioridade mais alta entra primeiro.
+Projeto de estrutura de dados para simular a entrada de fãs em um show da Katy Perry, usando conceitos clássicos de ED:
 
-**Alunos:** Pedro Vilela Alves de Castro, Michel Delforge Siqueira, Diana Galdino e Maria Fernanda Luna.
----
+•⁠  ⁠Fila simples (FIFO)
+•⁠  ⁠Fila de prioridade
+•⁠  ⁠Múltiplas filas por setor
+•⁠  ⁠Lista de espera
+•⁠  ⁠Histórico de atendidos
+•⁠  ⁠Grafo de grupos/amizades
+•⁠  ⁠Busca em Largura (BFS)
 
-## Ideia Geral
-
-Uma fila comum segue a regra **FIFO (First In, First Out)**: o primeiro que entra é o primeiro que sai.
-
-Na **fila de prioridade**, além da ordem de chegada, cada elemento possui um **peso** (prioridade). No nosso caso:
-
-- Fãs **VIP** podem ter prioridade maior (por exemplo, 10)  
-- Fãs de **pista premium** podem ter prioridade média (5)  
-- Fãs de **ingresso comum** podem ter valor menor (1)  
-
-A remoção sempre pega o fã com maior prioridade dentre os que estão na fila.
+Alunos: Pedro Vilela Alves de Castro, Michel Delforge Siqueira, Diana Galdino e Maria Fernanda Luna.  
 
 ---
 
-## Estruturas Utilizadas
+## Conceitos de Estrutura de Dados Utilizados
 
-As estruturas principais estão no arquivo `fila.h`:
+### 1. Fila (FIFO – First In, First Out)
 
-- `NoFila`  
-  - Guarda o `nome` do fã  
-  - Um inteiro `prioridade`  
-  - Ponteiro `prox` para o próximo nó da lista
+No arquivo fila_exemplo.c é mostrado um exemplo de fila simples, onde:
 
-- `FilaPrioridade`  
-  - Guarda somente o ponteiro para o `inicio` da fila  
-  - O início é sempre o fã mais prioritário naquele momento
+•⁠  ⁠Quem chega primeiro, **sai primeiro.
+•⁠  ⁠Usada apenas para ilustrar o comportamento básico de uma fila comum.
+
+Esse exemplo serve como comparação para a fila de prioridade usada no sistema principal.
 
 ---
 
-## Funcionamento das Operações
+### 2. Fila de Prioridade
 
-Todas as operações da fila de prioridade são implementadas em `fila.c`.
+Arquivos principais: fila.h e fila.c.
 
-### `criar_fila()`
+•⁠  ⁠Cada fã tem uma prioridade numérica (maior = entra antes).
+•⁠  ⁠As inserções garantem que a fila fique ordenada por prioridade.
+•⁠  ⁠A remoção sempre ocorre no elemento de maior prioridade.
 
-Reserva memória para a estrutura da fila e inicializa o ponteiro de início como `NULL`, indicando que ela começa vazia.
+Aplicação no projeto:
 
-### `inserir(f, nome, prioridade)`
+•⁠  ⁠Setores do show com prioridades diferentes:
+  - Camarote / VIP → maior prioridade  
+  - Premium → prioridade intermediária  
+  - Pista comum → menor prioridade  
 
-Insere um novo fã na posição correta, para que a lista **permaneça ordenada** por prioridade (do maior para o menor).
+---
 
-A lógica funciona assim:
+### 3. Múltiplas Filas por Setor
 
-1. Cria um nó novo com o nome e prioridade recebidos.  
-2. Percorre a lista usando um **ponteiro para ponteiro** até encontrar o primeiro nó que tenha prioridade **menor** que a do novo fã.  
-3. Insere o novo nó exatamente nessa posição.  
+No main.c, o sistema usa uma fila de prioridade para cada setor:
 
-Dessa forma, o início da fila (`f->inicio`) é sempre o fã de maior prioridade.
+•⁠  ⁠Fila da Pista
+•⁠  ⁠Fila Premium
+•⁠  ⁠Fila de Camarote
+•⁠  ⁠Fila de Espera (quando o local está cheio)
+•⁠  ⁠Fila de Atendidos (histórico de quem já entrou)
 
-### `remover(f)`
+Isso permite simular regras diferentes para cada setor e organizar melhor os fãs.
 
-Remove o nó localizado no início da lista (que é o fã mais prioritário).  
-Mostra uma mensagem indicando quem está entrando no show e libera a memória do nó removido.
+---
 
-### `imprimir(f)`
+### 4. Limite de Capacidade + Lista de Espera
 
-Percorre a fila inteira mostrando, em ordem:
+Também em main.c:
 
-- posição na fila  
-- nome do fã  
-- prioridade
+•⁠  ⁠O show possui um limite máximo de capacidade.
+•⁠  ⁠Ao tentar adicionar um fã:
+  - Se ainda há espaço, ele entra na fila do seu setor.
+  - Se o limite é atingido, ele vai para a lista de espera.
 
-### `consultar(f, nome)`
+Quando alguém entra no show e libera espaço, pessoas da lista de espera podem ser movidas para as filas principais.
 
-Procura um fã pelo nome, percorrendo a lista nó a nó. Caso encontre, mostra sua prioridade e posição na fila. Se não encontrar, informa que o fã não está na fila.
+---
+
+### 5. Histórico de Atendidos
+
+Recurso usado para registrar a ordem de entrada no show:
+
+•⁠  ⁠Cada fã chamado é inserido na fila de atendidos.
+•⁠  ⁠O sistema permite:
+  - Listar o histórico completo (quem já entrou e em que ordem).
+  - Consultar se um fã já entrou, procurando pelo nome no histórico.
+
+Isso transforma o sistema em um controle real de entrada, não apenas de espera.
+
+---
+
+### 6. Grafo de Grupos / Amizades
+
+Além das filas, o projeto usa um Grafo para representar grupos de pessoas:
+
+•⁠  ⁠Cada vértice do grafo representa uma pessoa cadastrada.
+•⁠  ⁠Uma aresta significa que duas pessoas são do mesmo grupo/turma (vieram juntas).
+
+Integração com o cadastro:
+
+•⁠  ⁠Ao inserir um fã, o sistema pergunta se ele faz parte de um grupo com alguém já cadastrado.
+•⁠  ⁠Se sim, é criada uma ligação (aresta) entre essas duas pessoas no grafo.
+
+---
+
+### 7. Busca em Largura (BFS) no Grafo
+
+O grafo permite duas operações principais no menu:
+
+1.⁠ ⁠Ver grupo de uma pessoa (BFS)  
+   - Dado o nome de uma pessoa, o sistema faz uma Busca em Largura no grafo.  
+   - Imprime todas as pessoas conectadas a ela (o grupo inteiro).
+
+2.⁠ ⁠Ver se duas pessoas são do mesmo grupo  
+   - O usuário informa duas pessoas.  
+   - A partir da primeira, o programa faz uma BFS para saber se é possível chegar até a segunda.  
+   - Se houver caminho entre elas, elas pertencem ao mesmo grupo.
 
 ---
 
 ## Arquivos do Projeto
 
-- `fila.h` – definição das estruturas e cabeçalhos das funções  
-- `fila.c` – implementação da fila de prioridade do show  
-- `main.c` – menu de interação com o usuário  
-- `fila_exemplo.c` – exemplo de fila simples (sem prioridade), apenas para ilustrar o funcionamento de uma fila comum  
+•⁠  ⁠fila.h – Declaração das operações de fila de prioridade.  
+•⁠  ⁠fila.c – Implementação da fila de prioridade (inserção ordenada, remoção, impressão, consulta, etc.).  
+•⁠  ⁠main.c – Sistema completo do show:
+  - múltiplas filas por setor,  
+  - limite de capacidade + lista de espera,  
+  - histórico de atendidos,  
+  - grafo de grupos e operações com BFS,  
+  - menu interativo.  
+•⁠  ⁠fila_exemplo.c – Exemplo de fila FIFO simples, apenas para comparação didática.
 
 ---
 
-## Uso do Programa (main.c)
+## Visão Geral do que o Sistema Faz
 
-Ao executar o programa principal, o usuário tem acesso a um menu interativo:
-
-1. Inserir fã na fila  
-2. Chamar próximo fã (remove o de maior prioridade)  
-3. Listar toda a fila atual  
-4. Consultar fã pelo nome  
-0. Sair do sistema  
-
-As prioridades podem ser digitadas conforme a convenção definida (por exemplo, 10 para VIP, 5 para pista premium, 1 para ingresso comum), mas o sistema funciona com qualquer número inteiro..
-
+•⁠  ⁠Controla quem entra no show respeitando:
+  - prioridade de setor,
+  - capacidade máxima,
+  - ordem de chegada dentro de cada prioridade.
+•⁠  ⁠Mantém:
+  - quem ainda está aguardando (filas por setor + espera),
+  - quem já entrou (histórico),
+  - quais pessoas fazem parte de grupos (grafo).
+•⁠  ⁠Usa conceitos de:
+  - Fila FIFO
+  - Fila de Prioridade
+  - Listas encadeadas
+  - Grafo
+  - Busca em Largura (BFS)  
+  integrados em um único cenário prático: a organização da fila de um show.
